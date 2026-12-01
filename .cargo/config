@@ -1,0 +1,14 @@
+[[bin]]
+name = "victory-polaris"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = "s"     # Prioridad a tamaño del binario (mejor para GPU limitada)
+lto = true          # Link time optimization
+codegen-units = 1   # Compilar en un solo hilo (optimización agresiva)
+panic = "abort"     # Salir rápido en lugar de heap unwind
+
+# Debug release (para desarrollo con perfiling)
+[profile.dev-release]
+inherits = "dev"
+opt-level = 2       # Optimización media para desarrollo

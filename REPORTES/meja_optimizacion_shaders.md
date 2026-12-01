@@ -1,0 +1,5 @@
+# 🎯 MEJORA #1 - OPTIMIZACIÓN COMPILADOR DE SHADERS
+
+
+## fase
+

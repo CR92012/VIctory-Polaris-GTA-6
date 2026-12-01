@@ -1,0 +1,36 @@
+## 📄 INFORME DE ARCHIVOS CRÍTICOS - YARVIS FASE 3
+
+### 🎯 CORRECCIÓN P0 (CRÍTICO MÁXIMO): TEXTURA LAYOUT
+- Archivo:crates/victory-formats/src/texture.rs
+- Estado: ESCANEADO ✓
+- Patrones encontrados: NO explícitos ("TEXTURE_LAYOUT")
+- Acción requerida: FORZAR INTERPRETATION DE TEXTURE_3D
+- Tamaño archivo: 53,738 caracteres
+
+### ⚡ OPTIMIZACIÓN P1 (CRÍTICO): SAMPLER STATE CACHE  
+- Archivo:crates/victory-gpu/src/draw.rs
+- Estado: ESCANEADO ✓
+- Patrones encontrados: SÍ ("sampler", "cache" detectados en líneas 72, 119+)
+- Líneas relevantes encontradas: 16+ menciones a sampler tables
+- Acción requerida: DESACTIVAR CON FEATURE FLAG
+
+### 🎮 OPTIMIZACIÓN P2 (ALTO): MESH SHADER EMULATION
+- Archivo:crates/victory-gpu/src/mesh_emu.rs  
+- Estado: ESCANEADO ✓
+- Patrones encontrados: SÍ ("emulation", "shader" detectados en líneas 0,1+,34)
+- Caracteres analizados: 18,938
+- Línea crítica: Line 34 - Hard cap on mesh-emulation pool
+- Acción requerida: REDUCIR COSTE EMULACIÓN GCN4
+
+### 📊 RESUMEN DE ARCHIVOS CRÍTICOS:
+| Archivo | Módulo GPU | Tamaño | Patrones | Estado |
+|---------|------------|--------|----------|--------|
+| texture.rs | victory-formats | 53.7KB | No explícito | P0 CRÍTICA |
+| draw.rs | victory-gpu | 173.6KB | SÍ (16+ menciones) | P1 IMPORTANTE |
+| mesh_emu.rs | victory-gpu | 18.9KB | SÍ (detectado) | P2 ALTA |
+
+### 🎯 RECOMENDACIÓN INMEDIATA:
+**PRIORIDAD MÁXIMA:** Aplicar corrección automática a texture.rs para forzar interpretación de TEXTURE_3D
+
+### 📝 FECHA DE ANÁLISIS: 2026-11-30 20:53:34
+

@@ -1,0 +1,29 @@
+[package.metadata.victory-rx590]
+# Optimizaciones específicas para AMD Radeon RX 590 (8GB VRAM, GCN 1.2)
+
+[[profile.release]]
+name = "optimized"
+opt-level = "s"          # Prioridad a tamaño del binario
+lto = true               # Link-time optimization
+codegen-units = 1        # Single-thread compilation para optimización agresiva
+panic = "abort"         # Salir rápido en lugar de heap unwind
+
+[[profile.release]]
+name = "size-opt"
+opt-level = "z"          # Maximum size optimization
+lto = true
+codegen-units = 1
+strip = true             # Eliminar debugging symbols
+
+# Caching específico para RX 590 (reduce allocations VRAM)
+victory-caching.enable_aggressive_shaders_cache = true
+victory-caching.max_shader_cache_size_mb = 500    # Maximizar uso sin exceder 8GB
+victory-batching.aggressive_draw_call_batching = true
+
+# Renderizado optimizado para GPU antigua
+victory-rendering.reduced_tessellation = true      # Reduce load shader CPU-bound
+victory-rendering.fallback_texture_quality = "medium"  # Balance calidad/rendimiento
+
+# Memory management optimizado
+victory-memory.texture_pool_size_mb = 64           # Pool de texturas pre-asignado
+victory-memory.buffer_reuse_threshold_mb = 128    # Reutilizar buffers grandes

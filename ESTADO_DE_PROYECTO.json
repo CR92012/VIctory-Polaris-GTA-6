@@ -1,0 +1,27 @@
+{
+  "proyecto": "D:\\Juegos\\VIctory-Polaris-RX590-OldWolf\\victory-polaris-main",
+  "fecha": "2025-12-19",
+  "estructura_completa": true,
+  "archivos_criticalos_existentes": [],
+  "archivos_criticalos_faltantes": [
+    "draw.rs",
+    "indirect.rs",
+    "mesh_emu.rs",
+    "host.rs",
+    "pipeline.rs",
+    "shadow.rs",
+    "texture.rs",
+    "texback.rs",
+    "bindless.rs",
+    "shader_cache.rs"
+  ],
+  "git_instalado": true,
+  "crates_encontrados": [
+    "victory-gpu",
+    "victory-shader",
+    "victory-formats",
+    "victory-pipeline",
+    "victory-game",
+    "victory-hle"
+  ]
+}

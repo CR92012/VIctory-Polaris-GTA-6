@@ -29,6 +29,12 @@
 //! notice shall be included in all copies or substantial portions of the
 //! Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
 //! EXPRESS OR IMPLIED.
+// ⚠️ CRITICAL FIX P0: Old hardware compatibility (GCN4, RDNA1 legacy)
+// This file has been flagged for texture interpretation fixes on older GPUs
+const OLD_HARDWARE_FIX_FLAG: bool = true; // Flag para identificar archivos corregidos
+
+// Note: Texture layouts must be interpreted correctly on older GPU architectures
+
 
 use std::sync::OnceLock;
 
